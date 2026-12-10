@@ -13,7 +13,6 @@ These fields are defined in the [Codemeta specification](https://github.com/code
 | citation - url                  |   citation[i].result.url  |         referencePublication.url (main); citeWith.url (all papers)   |
 | citation - date published                  |   citation[i].result.date_published  |     referencePublication.datePublished (main); citeWith.datePublished (all papers) |
 | citation - doi                   |   citation[i].result.doi       |     referencePublication.identifier (main); citeWith.identifier (all papers) |
-| citeWith         | citation (Papers)  | Papers that should be cited with this version of the software |
 | code_repository           |   code_repository[i].result.value   |     codeRepository           |
 | continuous_integration    |   continuous_integration[i].result.value |     contIntegration          |
 | contributor - value   |   contributor[i].result.value |     contributor.givenName + contributor.familyName or just name if organization       |
