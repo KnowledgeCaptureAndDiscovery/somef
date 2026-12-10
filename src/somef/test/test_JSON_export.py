@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from .. import somef_cli
 from .. import process_repository
+from ..export import json_export
 from ..utils import constants
 
 test_data_path = str(Path(__file__).parent / "test_data") + os.path.sep
@@ -593,6 +594,34 @@ class TestJSONExport(unittest.TestCase):
 
 
         os.remove(test_data_path + "test_somef_unify.json")
+
+
+    def test_issue_1176_canonicalize_none_url(self):
+        """Regression test for #1176: None must not break URL canonicalization."""
+        self.assertIsNone(json_export.canonicalize_value(None, constants.URL))
+
+
+    def test_issue_1176_unify_null_readme_url(self):
+        """Regression test for #1176: a null readme_url from GitLab must not crash unify_results."""
+        repo_data = {
+            constants.CAT_README_URL: [
+                {
+                    constants.PROP_RESULT: {
+                        constants.PROP_VALUE: None,
+                        constants.PROP_TYPE: constants.URL,
+                    },
+                    "confidence": 1,
+                    "technique": constants.TECHNIQUE_GITLAB_API,
+                }
+            ]
+        }
+
+        unified = json_export.unify_results(repo_data)
+
+        self.assertEqual(len(unified[constants.CAT_README_URL]), 1)
+        self.assertIsNone(
+            unified[constants.CAT_README_URL][0][constants.PROP_RESULT][constants.PROP_VALUE]
+        )
 
     
     def test_new_properties_citation_issue_935(self):

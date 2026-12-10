@@ -535,7 +535,7 @@ def load_gitlab_repository_metadata(repo_metadata: Result, repository_url, autho
             }
             repo_metadata.add_result(constants.CAT_PROGRAMMING_LANGUAGES, result, 1, constants.TECHNIQUE_GITLAB_API)
 
-    if 'readme_url' in project_details.keys():
+    if project_details.get('readme_url'):
         repo_metadata.add_result(constants.CAT_README_URL, {
             constants.PROP_VALUE: project_details['readme_url'],
             constants.PROP_TYPE: constants.URL

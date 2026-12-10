@@ -999,6 +999,9 @@ def canonicalize_value(value, value_type):
        - Otherwise, unify to scheme://domain (documentation, badges, pages)
        - Always remove query, fragment, trailing slash
     """
+    if value is None:
+        return value
+
     if isinstance(value, (list, dict)):
         logging.warning(f"Warning: Unexpected structured value for type {value_type}. Skipping canonicalization.")
         return value

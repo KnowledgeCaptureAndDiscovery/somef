@@ -1393,3 +1393,60 @@ class TestIssue510LicenseFallback(unittest.TestCase):
         with patch("somef.process_repository.gitlab_header_template", return_value={}):
             pid = process_repository.get_project_id("https://gitlab.com/api/v4/projects/a%2Fb", False)
         self.assertEqual(pid, "42")
+
+
+class TestIssue1176GitlabNullReadme(unittest.TestCase):
+    """Regression tests for #1176: GitLab returns readme_url=None when there is no README."""
+
+    def _mock_project_details_response(self, readme_url):
+        resp = MagicMock()
+        resp.json.return_value = {
+            "defaultBranch": "main",
+            "topics": None,
+            "star_count": 0,
+            "forks_count": 0,
+            "readme_url": readme_url,
+        }
+        return resp
+
+    @patch("somef.process_repository.requests.get")
+    @patch("somef.process_repository.get_all_gitlab_releases")
+    @patch("somef.process_repository.get_project_id")
+    @patch("somef.process_repository.rate_limit_get")
+    def test_null_readme_url_is_not_added(
+        self, mock_rlg, mock_project_id, mock_releases, mock_requests_get
+    ):
+        mock_rlg.return_value = (self._mock_project_details_response(None), "")
+        mock_project_id.return_value = "12345"
+        mock_releases.return_value = []
+        mock_requests_get.return_value = _make_mock_response(404)
+
+        repo_metadata = Result()
+        process_repository.load_gitlab_repository_metadata(
+            repo_metadata, "https://gitlab.com/owner/repo"
+        )
+
+        self.assertNotIn(constants.CAT_README_URL, repo_metadata.results)
+
+    @patch("somef.process_repository.requests.get")
+    @patch("somef.process_repository.get_all_gitlab_releases")
+    @patch("somef.process_repository.get_project_id")
+    @patch("somef.process_repository.rate_limit_get")
+    def test_valid_readme_url_is_added(
+        self, mock_rlg, mock_project_id, mock_releases, mock_requests_get
+    ):
+        readme_url = "https://gitlab.com/owner/repo/-/blob/main/README.md"
+        mock_rlg.return_value = (self._mock_project_details_response(readme_url), "")
+        mock_project_id.return_value = "12345"
+        mock_releases.return_value = []
+        mock_requests_get.return_value = _make_mock_response(404)
+
+        repo_metadata = Result()
+        process_repository.load_gitlab_repository_metadata(
+            repo_metadata, "https://gitlab.com/owner/repo"
+        )
+
+        readmes = repo_metadata.results[constants.CAT_README_URL]
+        self.assertEqual(
+            readmes[0][constants.PROP_RESULT][constants.PROP_VALUE], readme_url
+        )
