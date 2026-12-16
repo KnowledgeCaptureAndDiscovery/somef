@@ -180,7 +180,7 @@ Please note that somef installs text classifiers. If you prefer not to install t
 
 ### NLTK data
 
-SOMEF-Core uses [NLTK](https://www.nltk.org/) / WordNet to match README section headers (e.g. "Getting Started", "Citation") against metadata categories. Running `somef configure` (see below) takes care of downloading the required NLTK data automatically.
+SOMEF uses [NLTK](https://www.nltk.org/) / WordNet to match README section headers (e.g. "Getting Started", "Citation") against metadata categories. Running `somef configure` (see below) takes care of downloading the required NLTK data automatically.
 
 ## Install from GitHub
 
