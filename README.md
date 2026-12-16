@@ -175,6 +175,9 @@ SOMEF [is available in Pypi!](https://pypi.org/project/somef/) To install it jus
 pip install somef
 ```
 
+Please note that somef installs text classifiers. If you prefer not to install these libraries, then we refer you to [somef-core](https://github.com/SciCodes/somef-core) 
+(`pip install somef-core`), which provides the same functionality without text classifier support. We maintain and synchronize both projects.
+
 ### NLTK data
 
 SOMEF-Core uses [NLTK](https://www.nltk.org/) / WordNet to match README section headers (e.g. "Getting Started", "Citation") against metadata categories. Running `somef configure` (see below) takes care of downloading the required NLTK data automatically.
