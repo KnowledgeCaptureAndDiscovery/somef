@@ -49,14 +49,14 @@ lxml = ["lxml"]
 
 [[package]]
 name = "bibtexparser"
-version = "2.1.0"
+version = "2.1.1"
 description = "Bibtex parser for python 3"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "bibtexparser-2.1.0-py3-none-any.whl", hash = "sha256:3b4b1de50ce45ee9091ccca72e1efc8732ab3ef615b70bcecc537c17cd84753e"},
-    {file = "bibtexparser-2.1.0.tar.gz", hash = "sha256:9f48851eef4693cb7ef6897f7628966c5d0ef49b6403b13a862679a4c313d176"},
+    {file = "bibtexparser-2.1.1-py3-none-any.whl", hash = "sha256:0290265ee0039b669d8a68f2694505fdb8a863eb4b74a43093079f4cfefb8cbe"},
+    {file = "bibtexparser-2.1.1.tar.gz", hash = "sha256:efc4b968be2a964b67fc18e752bde858aebf968aa49d62d4ded033cf7e0c0aaa"},
 ]
 
 [package.dependencies]
